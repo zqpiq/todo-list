@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+  <h1 class="mb-5">TODO list<a class="btn btn-primary" style="float: right" href="{% url 'todo:task-create' %}">Add task</a></h1>
+  {% for task in task_list %}
+    <ul class="div-list-todo">
+      <li><h5><strong>{{ task.context }}</strong> <strong class="{% if task.status %}text-success{% else %}text-danger{% endif %}">{{ task.status|yesno:"Done, Not Done" }}</strong></h5><a class="{% if task.status %}btn btn-secondary{% else %}btn btn-success{% endif %}" style="float: right" href="{% url 'todo:update-status' pk=task.pk%}">{{ task.status|yesno:"Undo, Complete" }}</a></li>
+      <li>Created: {{ task.create_date }}</li>
+      {% if not task.status %}
+        <li style="color: darkred">Deadline: {{ task.deadline }}</li>
+      {% endif %}
+      <li><h5 class="text-muted">Tags: {% for tag in task.tags.all %} {{ tag }} {% endfor %}</h5></li>
+    </ul>
+    <a class="btn btn-primary" href="{% url 'todo:task-update' pk=task.id %}">Update</a>
+    <a class="btn btn-danger" href="{% url 'todo:task-delete' pk=task.id %}">Delete</a>
+    <hr>
+  {% endfor %}
+{% endblock %}
