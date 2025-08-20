@@ -5,6 +5,9 @@
     <ul class="div-list-todo">
       <li><h5><strong>{{ task.context }}</strong> <strong class="{% if task.status %}text-success{% else %}text-danger{% endif %}">{{ task.status|yesno:"Done, Not Done" }}</strong></h5><a class="{% if task.status %}btn btn-secondary{% else %}btn btn-success{% endif %}" style="float: right" href="{% url 'todo:update-status' pk=task.pk%}">{{ task.status|yesno:"Undo, Complete" }}</a></li>
       <li>Created: {{ task.create_date }}</li>
+      {% if not task.status %}
+        <li style="color: darkred">Deadline: {{ task.deadline }}</li>
+      {% endif %}
       <li><h5 class="text-muted">Tags: {% for tag in task.tags.all %} {{ tag }} {% endfor %}</h5></li>
     </ul>
     <a class="btn btn-primary" href="{% url 'todo:task-update' pk=task.id %}">Update</a>
